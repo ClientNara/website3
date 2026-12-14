@@ -1,0 +1,34 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {% import 'partials/ui.html.twig' as ui %}
+    {% include 'partials/nara-inner-hero.html.twig' %}
+    {% set reviews = page.header.reviews|default([])|filter(item => item.name|default('')|trim and item.quote|default('')|trim) %}
+    {% if reviews %}
+        <section class="section nara-inner-section nara-reviews" aria-labelledby="nara-review-title">
+            <div class="container">
+                <header class="nara-reviews-intro">
+                    <div><p class="eyebrow">In their own words</p><h2 id="nara-review-title">Client reviews</h2></div>
+                    <p class="nara-inner-meta">These are personal accounts, not a promise of results.</p>
+                </header>
+                <div class="nara-reviews-grid">
+                    {% for item in reviews %}
+                        {% set excerpt = item.excerpt|default('')|trim %}
+                        <figure class="nara-inner-card nara-review nara-review-story{{ loop.first ? ' nara-review-story--lead' }}">
+                            <span class="nara-review-mark" aria-hidden="true">“</span>
+                            {% if not item.summary or excerpt %}
+                                <blockquote><p>{{ (item.summary ? excerpt : item.quote|trim)|e }}{% if item.summary %}<span aria-hidden="true">…</span>{% endif %}</p></blockquote>
+                            {% endif %}
+                            {% if item.summary %}<p class="nara-review-context">{{ item.quote|trim|e }}</p>{% endif %}
+                            <figcaption class="nara-review-signature">
+                                <b>{{ item.name|trim|e }}</b>
+                                {% if item.location|default('')|trim %}<span>{{ item.location|trim|e }}</span>{% endif %}
+                            </figcaption>
+                        </figure>
+                    {% endfor %}
+                </div>
+                <p class="nara-inner-note">{{ ui.link('Explore our programs', pages.find('/programs').url, 'button', true) }}</p>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}
+

@@ -1,0 +1,20 @@
+{% import 'partials/ui.html.twig' as ui %}
+{% set h = page.header %}
+{% set topics = h.knowledge_topics|default('')|split("\n")|map(topic => topic|trim)|filter(topic => topic is not empty) %}
+{% set title = h.knowledge_closing|default(page.title)|trim %}
+{% if topics or title %}
+    {% set background = ui.picture(page, h.knowledge_image|default(''), 'knowledge-image')|trim %}
+    <section class="section knowledge-banner{{ background ? ' knowledge-banner--custom' }}" id="knowledge" aria-labelledby="knowledge-title">
+        {{ background|raw }}
+        <div class="container knowledge-content{{ topics ? ' knowledge-content--with-topics' }}">
+            <h2 class="knowledge-title" id="knowledge-title">{{ (title ?: 'Knowledge can never be stolen once attained.')|e }}</h2>
+            {% if topics %}
+                <ul class="knowledge-topics" role="list">
+                    {% for topic in topics %}
+                        <li>{{ topic|e }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}

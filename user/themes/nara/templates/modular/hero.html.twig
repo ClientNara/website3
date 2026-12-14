@@ -1,0 +1,25 @@
+{% set h = page.header %}
+{# Older hero pages used a separate image and free-text focus field. #}
+{% embed 'partials/section.html.twig' with {section_class:'hero', legacy_background:h.image, legacy_position:h.image_focus, eager:true} %}
+    {% block section_content %}
+        {% import "partials/ui.html.twig" as ui %}
+        <div class="container hero-layout">
+            <div class="hero-copy">
+                {% if h.eyebrow %}<p class="eyebrow">{{ h.eyebrow|e }}</p>{% endif %}
+                <h1>{{ h.headline_first|default(page.title)|e }}{% if h.headline_second %}<br>{{ h.headline_second|e }}{% endif %}{% if h.headline_accent %} <em>{{ h.headline_accent|e }}</em>{% endif %}</h1>
+                {% if h.lead %}<p class="hero-lead">{{ h.lead|e }}</p>{% endif %}
+                <div class="actions">
+                    {{ ui.link(h.cta_text, h.cta_url, 'button', true) }}
+                    {{ ui.link(h.cta2_text, h.cta2_url, 'button button--outline') }}
+                </div>
+            </div>
+            {% set video_url = h.video_url|default('')|trim %}
+            {% if h.video_label and video_url matches '~^(https?://|/(?!/))~i' %}
+                <a class="hero-video" href="{{ video_url|e('html_attr') }}">
+                    <span class="play" aria-hidden="true">▶</span>
+                    <span>{{ h.video_label|e }}{% if h.video_subtitle %}<small>{{ h.video_subtitle|e }}</small>{% endif %}</span>
+                </a>
+            {% endif %}
+        </div>
+    {% endblock %}
+{% endembed %}

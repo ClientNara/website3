@@ -1,0 +1,17 @@
+{% import 'partials/ui.html.twig' as ui %}
+{% set heading = heading == 'h2' ? 'h2' : 'h3' %}
+{% set image = ui.picture(page, item.image, 'program-image') %}
+<article{% if detailed|default(false) %} id="{{ item.name|hyphenize|e('html_attr') }}"{% endif %} class="program-card{{ item.featured ? ' program-card--featured' }}{{ image|trim ? ' program-card--image' }}">
+    {{ image|raw }}
+    <div class="card-copy">
+        {% if item.featured and badge %}<p class="eyebrow">{{ badge|e }}</p>{% endif %}
+        {% if detailed|default(false) and item.tag %}<p class="eyebrow">{{ item.tag|e }}</p>{% endif %}
+        <{{ heading }}>{{ item.name|e }}</{{ heading }}>
+        {% if detailed|default(false) and item.price_note %}<small>{{ item.price_note|e }}</small>{% endif %}
+        {{ ui.prices(item) }}
+        {% if item.description %}<p>{{ item.description|e }}</p>{% endif %}
+        {% if not compact|default(false) %}{{ ui.lines(item.features) }}{% endif %}
+        {% if detailed|default(false) and item.bonus %}<p><strong>Bonus</strong> {{ item.bonus|e }}</p>{% endif %}
+        {{ ui.link(item.cta_text|default(detailed|default(false) ? 'Get in touch' : 'View program'), item.cta_url|default(default_url|default('')), item.featured ? 'button button--compact' : 'button button--compact button--outline', true) }}
+    </div>
+</article>

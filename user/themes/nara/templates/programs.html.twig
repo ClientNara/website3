@@ -1,0 +1,76 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {% import 'partials/ui.html.twig' as ui %}
+    {% set h = page.header %}
+    {% set contact = pages.find('/contact') %}
+    {% set groups = {
+        individual: {title: 'For individuals', image: 'programs-individual.webp'},
+        family: {title: 'For couples & families', image: 'programs-family.webp'},
+        specialised: {title: 'For specialised needs', image: 'programs-trail.webp'},
+        other: {title: 'More programs'}
+    } %}
+    {% embed 'partials/section.html.twig' with {section_class:'programs-hero', eager:true} %}
+        {% block section_content %}
+            {% import 'partials/ui.html.twig' as ui %}
+            <div class="container">
+                {% if h.eyebrow %}<p class="eyebrow">{{ h.eyebrow|e }}</p>{% endif %}
+                <h1>{{ h.headline|default(page.title)|e }}</h1>
+                {% if h.lead %}<p>{{ h.lead|e }}</p>{% endif %}
+                {% if h.packages %}{{ ui.link('Explore programs ↓', '#program-options', 'button') }}{% endif %}
+            </div>
+        {% endblock %}
+    {% endembed %}
+
+    {% if h.packages %}
+        <section class="section program-options" id="program-options" aria-labelledby="program-options-title">
+            <div class="container">
+                <h2 id="program-options-title">Explore programs by goal</h2>
+                <div class="program-groups">
+                    {% for key, group in groups %}
+                        {% set items = h.packages|filter(item => key == 'other' ? item.group|default('') not in ['individual', 'family', 'specialised'] : item.group|default('') == key) %}
+                        {% if items %}
+                            <section class="program-group">
+                                {{ ui.picture(page, group.image|default(''), 'program-group-image') }}
+                                <div class="program-group-copy">
+                                    <h3>{{ group.title|e }}</h3>
+                                    {% for item in items %}
+                                        {% include 'partials/program-details.html.twig' with {item:item, badge:h.badge, default_url:contact.url|default('')} %}
+                                    {% endfor %}
+                                </div>
+                            </section>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    {% if page.content|trim or h.blocks %}
+        <div class="container programs-content">
+            {% if page.content|trim %}<div class="prose">{{ page.content|raw }}</div>{% endif %}
+            {% if h.blocks %}
+                <div class="information-grid">
+                    {% for block in h.blocks %}
+                        <section>
+                            <h2>{{ block.title|e }}</h2>
+                            {% if block.intro %}<p>{{ block.intro|e }}</p>{% endif %}
+                            {{ ui.lines(block.points) }}
+                        </section>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if h.closing_title %}
+        <section class="section programs-contact">
+            <div class="container">
+                <div>
+                    <h2>{{ h.closing_title|e }}</h2>
+                    {% if h.closing_text %}<p>{{ h.closing_text|e }}</p>{% endif %}
+                </div>
+                {{ ui.link(h.closing_button|default('Contact us'), h.closing_url|default(contact.url|default('')), 'button', true) }}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

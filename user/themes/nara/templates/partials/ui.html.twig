@@ -1,0 +1,46 @@
+{% macro link(label, url, classes, arrow = false, icon_only = false) %}
+    {# Allow site-relative links and common public link schemes. #}
+    {% set url = url|default('')|trim %}
+    {% if label is not empty and (url matches '~^(https?://|mailto:|tel:|/(?!/)|[#?]|[a-zA-Z0-9_.-]+(?:[/#?]|$))~i') %}
+        <a class="{{ classes|e('html_attr') }}" href="{{ url|e('html_attr') }}"{% if icon_only %} aria-label="{{ label|e('html_attr') }}"{% endif %}>{% if not icon_only %}{{ label|e }}{% endif %}{% if arrow or icon_only %} <span aria-hidden="true">→</span>{% endif %}</a>
+    {% endif %}
+{% endmacro %}
+
+{% macro picture(page, name, classes, alt = '', eager = false) %}
+    {% set file = name|default('')|split('/')|last %}
+    {% set image = file ? page.media.images[file] : null %}
+    {% if image %}
+        <img class="{{ classes|e('html_attr') }}" src="{{ image.url|e('html_attr') }}" alt="{{ alt|e('html_attr') }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
+    {% endif %}
+{% endmacro %}
+
+{% macro heading(title, eyebrow, intro, split = false) %}
+    <header class="section-heading{{ split ? ' section-heading--split' }}">
+        <div>
+            {% if eyebrow %}<p class="eyebrow">{{ eyebrow|e }}</p>{% endif %}
+            <h2>{{ title|e }}</h2>
+        </div>
+        {% if intro %}<p>{{ intro|e }}</p>{% endif %}
+    </header>
+{% endmacro %}
+
+{% macro lines(value) %}
+    {% if value|default('')|trim %}
+        <ul class="feature-list">
+            {% for line in value|split("\n") %}
+                {% if line|trim %}<li>{{ line|trim|e }}</li>{% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endmacro %}
+
+{% macro prices(item) %}
+    {% if item.price_eur|default('') != '' or item.price_gbp|default('') != '' %}
+        <p class="price">
+            {% if item.price_eur|default('') != '' %}€{{ item.price_eur|e }}{% endif %}
+            {% if item.price_gbp|default('') != '' %}{% if item.price_eur|default('') != '' %} / {% endif %}£{{ item.price_gbp|e }}{% endif %}
+        </p>
+    {% elseif item.price_label %}
+        <p class="price">{{ item.price_label|e }}</p>
+    {% endif %}
+{% endmacro %}

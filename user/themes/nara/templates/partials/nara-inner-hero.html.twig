@@ -1,0 +1,10 @@
+{% embed 'partials/section.html.twig' with {section_class:'nara-inner-hero', eager:true} %}
+    {% block section_content %}
+        <div class="container">
+            {% if page.header.eyebrow|default('')|trim %}<p class="eyebrow">{{ page.header.eyebrow|trim|e }}</p>{% endif %}
+            {% set headline = page.header.headline|default('')|trim %}
+            <h1>{{ (headline ?: page.title)|e }}</h1>
+            {% if page.header.lead|default('')|trim %}<p class="nara-inner-lead">{{ page.header.lead|trim|e }}</p>{% endif %}
+        </div>
+    {% endblock %}
+{% endembed %}

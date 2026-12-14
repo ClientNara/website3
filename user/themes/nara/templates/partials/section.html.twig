@@ -1,0 +1,11 @@
+{% import 'partials/ui.html.twig' as ui %}
+{% set position = page.header.section_background_position|default('center') %}
+{% set legacy_focus = page.header.section_background is not defined ? legacy_position|default('') : '' %}
+{% if not (legacy_focus matches '~^(?:(?:100|[0-9]{1,2})(?:[.][0-9]+)?%|left|right|top|bottom|center)(?: (?:(?:100|[0-9]{1,2})(?:[.][0-9]+)?%|left|right|top|bottom|center))?$~') %}{% set legacy_focus = '' %}{% endif %}
+{% if position not in ['center', 'top', 'bottom', 'left', 'right'] %}{% set position = 'center' %}{% endif %}
+{% set opacity = min(90, max(0, page.header.section_overlay_opacity ?? 35)) / 100 %}
+{% set picture = ui.picture(page, page.header.section_background ?? legacy_background|default(''), 'backdrop__image', '', eager|default(false)) %}
+<section class="section {{ section_class|e('html_attr') }}{% if page.modular and page.header.body_classes %} {{ page.header.body_classes|e('html_attr') }}{% endif %}{% if picture|trim %} backdrop backdrop--{{ position }}{% endif %}"{% if anchor|default('') %} id="{{ anchor|e('html_attr') }}"{% endif %}{% if accessible_name|default('') %} aria-label="{{ accessible_name|e('html_attr') }}"{% endif %}{% if picture|trim %} style="--overlay: {{ opacity }}{% if legacy_focus %}; --legacy-focus: {{ legacy_focus }}{% endif %}"{% endif %}>
+    {% if picture|trim %}{{ picture|raw }}{% endif %}
+    {% block section_content %}{% endblock %}
+</section>

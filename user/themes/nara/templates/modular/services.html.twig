@@ -1,0 +1,34 @@
+{% set h = page.header %}
+{% set cards = h.items|default([]) %}
+{% set editorial = h.layout|default('bento') == 'bento' %}
+{% set custom_widths = cards|filter(card => card.featured|default(false)) %}
+{% set signature = editorial and cards|length == 6 and not custom_widths %}
+{% set standard_icons = ['leaf', 'graduation', 'heart', 'medal', 'runner', 'pot'] %}
+{% embed 'partials/section.html.twig' with {section_class:'services', anchor:'services'} %}
+    {% block section_content %}
+        {% import "partials/ui.html.twig" as ui %}
+        <div class="container">
+            {{ ui.heading(page.title, h.eyebrow, h.intro, true) }}
+            <div class="service-grid{{ signature ? ' service-grid--signature' }}">
+                {% for card in cards %}
+                    {% set tone = card.style|default(loop.index is even ? 'copper' : 'forest') %}
+                    {% set tone = tone in ['copper', 'dark'] ? tone : 'forest' %}
+                    {% set icon = card.icon|default('auto') %}
+                    {% if icon == 'auto' %}
+                        {% set icon = cards|length == 6 ? standard_icons[loop.index0] : 'none' %}
+                    {% endif %}
+                    {% set picture = ui.picture(page, card.image, 'service-image') %}
+                    <article class="service-card service-card--{{ tone }}{{ editorial and card.featured ? ' service-card--wide' }}{{ picture|trim ? ' service-card--image' }}">
+                        {{ picture|raw }}
+                        <div class="card-copy">
+                            {% include 'partials/service-icon.html.twig' with {icon:icon} only %}
+                            <h3>{{ card.title|e }}</h3>
+                            {% if card.text %}<p>{{ card.text|e }}</p>{% endif %}
+                            {{ ui.link('Explore ' ~ card.title, card.url, 'text-link card-link', true, true) }}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    {% endblock %}
+{% endembed %}

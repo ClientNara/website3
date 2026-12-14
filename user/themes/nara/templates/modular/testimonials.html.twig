@@ -1,0 +1,25 @@
+{% set h = page.header %}
+{% if h.items %}
+    {% embed 'partials/section.html.twig' with {section_class:'testimonials', anchor:'reviews'} %}
+        {% block section_content %}
+            {% import "partials/ui.html.twig" as ui %}
+            <div class="container testimonial-layout">
+                {{ ui.heading(page.title, h.eyebrow) }}
+                <div class="testimonials-list" data-testimonials>
+                    {% for item in h.items %}
+                        <figure class="testimonial" data-testimonial>
+                            <blockquote>{{ item.quote|e }}</blockquote>
+                            {% if item.author %}<figcaption>{{ item.author|e }}{% if item.detail %}, {{ item.detail|e }}{% endif %}</figcaption>{% endif %}
+                        </figure>
+                    {% endfor %}
+                    {% if h.items|length > 1 %}
+                        <div class="testimonial-controls" hidden>
+                            <button type="button" data-step="-1" aria-label="Previous testimonial">←</button>
+                            <button type="button" data-step="1" aria-label="Next testimonial">→</button>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endblock %}
+    {% endembed %}
+{% endif %}

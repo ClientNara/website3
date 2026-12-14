@@ -1,0 +1,15 @@
+{% set metrics = page.header.items|default([])|filter(item => item.value|default('')|trim != '' and item.label|default('')|trim != '') %}
+{% if metrics %}
+    {% embed 'partials/section.html.twig' with {section_class:'statistics', anchor:'statistics', accessible_name:page.header.aria_label|default(page.title)} %}
+        {% block section_content %}
+            <dl class="container metrics">
+                {% for metric in metrics %}
+                    <div class="metric">
+                        <dt>{{ metric.label|e }}</dt>
+                        <dd>{{ metric.value|e }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+        {% endblock %}
+    {% endembed %}
+{% endif %}

@@ -1,0 +1,50 @@
+title: Reviews
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.eyebrow:
+              type: text
+              label: Eyebrow
+            header.headline:
+              type: text
+              label: Hero headline
+            header.lead:
+              type: textarea
+              label: Introductory text
+            header.section_background:
+              type: text
+              label: Background image filename
+            header.section_overlay_opacity:
+              type: text
+              label: Background overlay opacity (0–90)
+            header.reviews:
+              type: list
+              label: Reviews
+              style: vertical
+              collapsed: true
+              fields:
+                .name:
+                  type: text
+                  label: Reviewer name
+                .location:
+                  type: text
+                  label: Location
+                .quote:
+                  type: textarea
+                  label: Review
+                .summary:
+                  type: toggle
+                  label: Paraphrased account
+                  default: 0
+                  options:
+                    0: No
+                    1: Yes
+                .excerpt:
+                  type: text
+                  label: Verbatim excerpt (optional for summaries)

@@ -1,0 +1,27 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {% import 'partials/ui.html.twig' as ui %}
+    {% include 'partials/nara-inner-hero.html.twig' %}
+    {% set courses = page.header.courses|default([])|filter(item => item.name|default('')|trim) %}
+    {% if courses %}
+    <section class="section nara-inner-section" aria-label="Available courses">
+        <div class="container">
+            <h2>Find the right course</h2>
+            <div class="nara-inner-grid">
+                {% for item in courses %}
+                    <article class="nara-inner-card">
+                        {% if item.audience|default('')|trim %}<p class="eyebrow">{{ item.audience|trim|e }}</p>{% endif %}
+                        <h3>{{ item.name|trim|e }}</h3>
+                        {% if item.format|default('')|trim %}<p class="nara-inner-meta">{{ item.format|trim|e }}</p>{% endif %}
+                        {% if item.price|default('')|trim %}<p class="price">{{ item.price|trim|e }}</p>{% endif %}
+                        {% if item.detail|default('')|trim %}<p>{{ item.detail|trim|e }}</p>{% endif %}
+                        {{ ui.lines(item.topics|default('')) }}
+                        {{ ui.link('Ask about ' ~ item.name|trim, pages.find('/contact').url, 'text-link', true) }}
+                    </article>
+                {% endfor %}
+            </div>
+            <p class="nara-inner-note">Contact us for upcoming dates and availability.</p>
+        </div>
+    </section>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+title: Knowledge
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          title: Content
+          fields:
+            header.title:
+              label: Page title
+            content:
+              unset@: true
+            header.nara_hide_from_home:
+              type: toggle
+              label: Hide from homepage
+              help: Keeps this module and its media available in Admin.
+              default: 0
+              highlight: 1
+              options:
+                1: 'Yes'
+                0: 'No'
+              validate:
+                type: bool
+            header.knowledge_closing:
+              type: text
+              label: Knowledge heading
+            header.knowledge_topics:
+              type: textarea
+              label: Knowledge topics
+              help: Enter one topic or question per line.
+              rows: 10
+        background:
+          type: tab
+          title: Background
+          fields:
+            header.knowledge_image:
+              type: filepicker
+              label: Knowledge section background
+              folder: self@
+              preview_images: true
+              accept:
+              - .webp
+              - .avif
+              - .jpg
+              - .jpeg
+              - .png
+              help: Select an image from Page Media to replace the bundled mountain photograph.

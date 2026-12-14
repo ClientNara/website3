@@ -1,0 +1,37 @@
+title: Contact
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.eyebrow:
+              type: text
+              label: Eyebrow
+            header.headline:
+              type: text
+              label: Hero headline
+            header.lead:
+              type: textarea
+              label: Introductory text
+            header.section_background:
+              type: text
+              label: Background image filename
+            header.section_overlay_opacity:
+              type: text
+              label: Background overlay opacity (0–90)
+            header.contacts:
+              type: list
+              label: Contacts
+              style: vertical
+              collapsed: true
+              fields:
+                .label:
+                  type: text
+                  label: Address label
+                .email:
+                  type: text
+                  label: Email address

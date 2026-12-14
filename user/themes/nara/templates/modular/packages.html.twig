@@ -1,0 +1,15 @@
+{% set h = page.header %}
+{% embed 'partials/section.html.twig' with {section_class:'packages', anchor:'packages'} %}
+    {% block section_content %}
+        {% import "partials/ui.html.twig" as ui %}
+        <div class="container">
+            {{ ui.heading(page.title, h.eyebrow, h.intro, true) }}
+            <div class="program-grid">
+                {% for item in h.items|default([]) %}
+                    {% include 'partials/program-card.html.twig' with {item:item, badge:h.badge, heading:'h3', compact:h.nara_compact_cards|default(false)} %}
+                {% endfor %}
+            </div>
+            <div class="section-end">{{ ui.link(h.more_text|default('View all programs'), h.more_url, 'text-link', true) }}</div>
+        </div>
+    {% endblock %}
+{% endembed %}

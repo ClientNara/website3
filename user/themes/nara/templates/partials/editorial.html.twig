@@ -1,0 +1,15 @@
+{% set h = page.header %}
+{% embed 'partials/section.html.twig' with {section_class:section_type, anchor:section_type} %}
+    {% block section_content %}
+        {% import "partials/ui.html.twig" as ui %}
+        {% set picture = ui.picture(page, h.image, 'editorial-image', h.image_alt|default('')) %}
+        <div class="container editorial{{ picture|trim ? ' editorial--illustrated' }}">
+            {{ picture|raw }}
+            <div class="editorial-copy">
+                {{ ui.heading(page.title, h.eyebrow) }}
+                {% if h.text %}<p>{{ h.text|e }}</p>{% endif %}
+                {{ ui.link(h.button_text, h.button_url, 'text-link', true) }}
+            </div>
+        </div>
+    {% endblock %}
+{% endembed %}

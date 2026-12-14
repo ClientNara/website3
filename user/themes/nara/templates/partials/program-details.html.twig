@@ -1,0 +1,23 @@
+{% import 'partials/ui.html.twig' as ui %}
+<details class="program-details" id="{{ item.name|hyphenize|e('html_attr') }}">
+    <summary>
+        <span>{{ item.name|e }}</span>
+        <span class="program-details-price">
+            {% if item.price_note %}{{ item.price_note|e }} {% endif %}
+            {% if item.price_eur|default('') != '' or item.price_gbp|default('') != '' %}
+                {% if item.price_eur|default('') != '' %}€{{ item.price_eur|e }}{% endif %}
+                {% if item.price_eur|default('') != '' and item.price_gbp|default('') != '' %} / {% endif %}
+                {% if item.price_gbp|default('') != '' %}£{{ item.price_gbp|e }}{% endif %}
+            {% elseif item.price_label %}{{ item.price_label|e }}{% endif %}
+        </span>
+    </summary>
+    <div class="program-details-content">
+        {{ ui.picture(page, item.image, 'program-detail-image') }}
+        {% if item.featured and badge %}<p><strong>{{ badge|e }}</strong></p>{% endif %}
+        {% if item.tag %}<p><strong>{{ item.tag|e }}</strong></p>{% endif %}
+        {% if item.description %}<p>{{ item.description|e }}</p>{% endif %}
+        {{ ui.lines(item.features) }}
+        {% if item.bonus %}<p><strong>Bonus</strong> {{ item.bonus|e }}</p>{% endif %}
+        {{ ui.link(item.cta_text|default('Get in touch'), item.cta_url|default(default_url), 'button button--compact', true) }}
+    </div>
+</details>

@@ -1,0 +1,11 @@
+{% set h = page.header %}
+{% embed 'partials/section.html.twig' with {section_class:'cta'} %}
+    {% block section_content %}
+        {% import "partials/ui.html.twig" as ui %}
+        <div class="container">
+            <h2>{{ page.title|e }}</h2>
+            {% if h.text %}<p>{{ h.text|e }}</p>{% endif %}
+            {{ ui.link(h.button_text, h.button_url, 'button', true) }}
+        </div>
+    {% endblock %}
+{% endembed %}

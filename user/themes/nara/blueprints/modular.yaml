@@ -1,0 +1,37 @@
+title: Modular Homepage
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          title: Content
+          fields:
+            header.title:
+              label: Page title
+            content:
+              unset@: true
+            header.media_order:
+              unset@: true
+            header.nara_editorial_order:
+              label: Use the Nara homepage order
+              help: Sorts sections by their role in the Nara design. Modules of the same type retain their Grav order.
+              default: 0
+              type: toggle
+              highlight: 1
+              options:
+                1: 'Yes'
+                0: 'No'
+              validate:
+                type: bool
+            header.content.items:
+              type: hidden
+              default: '@self.modules'
+            header.content.order.by:
+              type: hidden
+              default: default
+            header.content.order.dir:
+              type: hidden
+              default: asc

@@ -1,0 +1,29 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {# Keep Grav's collection and publication rules. Editorial ordering is optional. #}
+    {% set modules = page.header.content.items is defined ? page.collection() : page.collection({items:'@self.modules', order:{by:'default', dir:'asc'}}) %}
+    {% set visible_modules = modules|filter(module => not module.header.nara_hide_from_home|default(false)) %}
+    {% if page.header.nara_editorial_order %}
+        {% set section_order = ['hero', 'statistics', 'services', 'philosophy', 'knowledge', 'packages', 'education', 'professional', 'testimonials', 'cta'] %}
+        {% set groups = {} %}
+        {% set other_modules = [] %}
+        {% for module in visible_modules %}
+            {% set type = module.template|split('/')|last %}
+            {% if type in section_order %}
+                {% set groups = groups|merge({(type):groups[type]|default([])|merge([module])}) %}
+            {% else %}
+                {% set other_modules = other_modules|merge([module]) %}
+            {% endif %}
+        {% endfor %}
+        {% set visible_modules = [] %}
+        {% for type in section_order %}
+            {% set visible_modules = visible_modules|merge(groups[type]|default([])) %}
+        {% endfor %}
+        {% set visible_modules = visible_modules|merge(other_modules) %}
+    {% endif %}
+    <div class="homepage-layout">
+        {% for module in visible_modules %}
+            {{ module.content|raw }}
+        {% endfor %}
+    </div>
+{% endblock %}

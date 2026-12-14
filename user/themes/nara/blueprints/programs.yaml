@@ -1,0 +1,165 @@
+title: Programs
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          title: Content
+          fields:
+            header.title:
+              label: Page title
+            header.headline:
+              type: text
+              label: Hero headline
+            header.eyebrow:
+              type: text
+              label: Eyebrow
+            header.lead:
+              type: textarea
+              label: Subtitle
+              rows: 3
+            header.badge:
+              type: text
+              label: Featured program label
+            header.packages:
+              type: list
+              label: Programs
+              style: vertical
+              collapsed: true
+              fields:
+                .name:
+                  type: text
+                  label: Program name
+                .group:
+                  type: select
+                  label: Program group
+                  options:
+                    '': More programs
+                    individual: For individuals
+                    family: For couples & families
+                    specialised: For specialised needs
+                .description:
+                  type: textarea
+                  label: Description
+                .price_eur:
+                  type: text
+                  label: Price in EUR
+                .price_gbp:
+                  type: text
+                  label: Price in GBP
+                .price_label:
+                  type: text
+                  label: Price label
+                  help: Shown when both currency prices are empty.
+                .features:
+                  type: textarea
+                  label: Features
+                  rows: 3
+                  help: Enter one feature per line.
+                .featured:
+                  type: toggle
+                  label: Highlight this program
+                  default: 0
+                  highlight: 1
+                  options:
+                    1: 'Yes'
+                    0: 'No'
+                  validate:
+                    type: bool
+                .tag:
+                  type: text
+                  label: Program category
+                .price_note:
+                  type: text
+                  label: Price note
+                .bonus:
+                  type: text
+                  label: Bonus
+                .image:
+                  type: filepicker
+                  label: Card background
+                  folder: self@
+                  preview_images: true
+                  accept:
+                  - .webp
+                  - .avif
+                  - .jpg
+                  - .jpeg
+                  - .png
+                  - .gif
+                .cta_text:
+                  type: text
+                  label: Button label
+                .cta_url:
+                  type: text
+                  label: Button URL
+            header.blocks:
+              type: list
+              label: Information blocks
+              style: vertical
+              collapsed: true
+              fields:
+                .title:
+                  type: text
+                  label: Title
+                .intro:
+                  type: textarea
+                  label: Introduction
+                  rows: 3
+                .points:
+                  type: textarea
+                  label: Points
+                  rows: 3
+                  help: Enter one point per line.
+            header.closing_title:
+              type: text
+              label: Closing section title
+            header.closing_text:
+              type: textarea
+              label: Closing section description
+              rows: 3
+            header.closing_button:
+              type: text
+              label: Closing button label
+            header.closing_url:
+              type: text
+              label: Closing button URL
+        background:
+          type: tab
+          title: Background
+          fields:
+            header.section_background:
+              type: filepicker
+              label: Background image
+              folder: self@
+              preview_images: true
+              accept:
+              - .webp
+              - .avif
+              - .jpg
+              - .jpeg
+              - .png
+              - .gif
+              help: Upload the image in Page Media, save, then select it here.
+            header.section_background_position:
+              type: select
+              label: Background position
+              default: center
+              options:
+                center: Center
+                top: Top
+                bottom: Bottom
+                left: Left
+                right: Right
+            header.section_overlay_opacity:
+              type: range
+              label: Background overlay (%)
+              default: 35
+              help: Controls the tint above the selected background image.
+              validate:
+                min: 0
+                max: 90
+                step: 5

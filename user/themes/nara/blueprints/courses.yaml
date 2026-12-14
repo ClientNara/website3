@@ -1,0 +1,49 @@
+title: Courses
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.eyebrow:
+              type: text
+              label: Eyebrow
+            header.headline:
+              type: text
+              label: Hero headline
+            header.lead:
+              type: textarea
+              label: Introductory text
+            header.section_background:
+              type: text
+              label: Background image filename
+            header.section_overlay_opacity:
+              type: text
+              label: Background overlay opacity (0–90)
+            header.courses:
+              type: list
+              label: Courses
+              style: vertical
+              collapsed: true
+              fields:
+                .name:
+                  type: text
+                  label: Course name
+                .audience:
+                  type: text
+                  label: Audience
+                .format:
+                  type: text
+                  label: Duration and format
+                .price:
+                  type: text
+                  label: Price or quote label
+                .detail:
+                  type: textarea
+                  label: Summary
+                .topics:
+                  type: textarea
+                  label: Topics (one per line)

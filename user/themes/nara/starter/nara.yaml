@@ -1,0 +1,18 @@
+brand_name: Nara
+brand_subtitle: Nutrition
+header_cta_text: Get started
+header_cta_url: /programs
+footer_groups:
+- links:
+  - label: Programs
+    url: /programs
+  - label: Services
+    url: /#services
+- links:
+  - label: Our approach
+    url: /#philosophy
+  - label: Education
+    url: /#education
+- links:
+  - label: Professional services
+    url: /#professional

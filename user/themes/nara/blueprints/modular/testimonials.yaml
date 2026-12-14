@@ -1,0 +1,81 @@
+title: Testimonials
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          title: Content
+          fields:
+            header.nara_hide_from_home:
+              label: Hide from homepage
+              help: Keeps this module and its media available in Admin.
+              default: 0
+              type: toggle
+              highlight: 1
+              options:
+                1: 'Yes'
+                0: 'No'
+              validate:
+                type: bool
+            header.title:
+              label: Page title
+            content:
+              unset@: true
+            header.eyebrow:
+              type: text
+              label: Eyebrow
+            header.items:
+              type: list
+              label: Testimonials
+              style: vertical
+              collapsed: true
+              fields:
+                .quote:
+                  type: textarea
+                  label: Quote
+                  rows: 3
+                .author:
+                  type: text
+                  label: Author
+                .detail:
+                  type: text
+                  label: Author details
+        background:
+          type: tab
+          title: Background
+          fields:
+            header.section_background:
+              type: filepicker
+              label: Background image
+              folder: self@
+              preview_images: true
+              accept:
+              - .webp
+              - .avif
+              - .jpg
+              - .jpeg
+              - .png
+              - .gif
+              help: Upload the image in Page Media, save, then select it here.
+            header.section_background_position:
+              type: select
+              label: Background position
+              default: center
+              options:
+                center: Center
+                top: Top
+                bottom: Bottom
+                left: Left
+                right: Right
+            header.section_overlay_opacity:
+              type: range
+              label: Background overlay (%)
+              default: 35
+              help: Controls the tint above the selected background image.
+              validate:
+                min: 0
+                max: 90
+                step: 5

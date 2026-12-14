@@ -1,0 +1,29 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {% import 'partials/ui.html.twig' as ui %}
+    {% include 'partials/nara-inner-hero.html.twig' %}
+    <section class="section nara-inner-section" aria-label="Contact details and enquiry form">
+        <div class="container nara-contact-grid">
+            {% set contacts = page.header.contacts|default([])|filter(item => item.label|default('')|trim and item.email|default('')|trim matches '~^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$~') %}
+            {% if contacts %}
+            <div class="nara-contact-info">
+                <h2>Email us</h2>
+                {% for item in contacts %}
+                    <p><strong>{{ item.label|trim|e }}</strong><br>
+                        {{ ui.link(item.email|trim, 'mailto:' ~ item.email|trim, 'text-link') }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="nara-inner-card nara-contact-card" id="enquiry">
+                <h2>Send an enquiry</h2>
+                <p class="nara-inner-meta">Local preview: please use fictional details. No email will be sent.</p>
+                {% if form %}
+                    {% include 'forms/form.html.twig' with {form: form} %}
+                {% else %}
+                    <p>The form is unavailable. Please use one of the email addresses on this page.</p>
+                {% endif %}
+                {{ ui.link('Contact form privacy', pages.find('/privacy').url, 'text-link') }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

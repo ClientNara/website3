@@ -1,0 +1,77 @@
+{% import 'partials/ui.html.twig' as ui %}
+{% set theme = config.theme %}
+{% set brand_name = theme.brand_name|default(site.title) %}
+<!doctype html>
+<html lang="{{ (grav.language.getActive ?: site.default_lang ?: 'en')|e('html_attr') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title|e }}{% if site.title and site.title != page.title %} | {{ site.title|e }}{% endif %}</title>
+    {% for meta in page.metadata %}
+        <meta {% for key, value in meta %}{{ key|e('html_attr') }}="{{ value|e('html_attr') }}" {% endfor %}>
+    {% endfor %}
+    {% do assets.addCss('theme://css/nara.css') %}
+    {% do assets.addJs('theme://js/nara.js', {'group': 'bottom', 'loading': 'defer'}) %}
+    {{ assets.css()|raw }}
+    {{ assets.js()|raw }}
+</head>
+<body{% if page.header.body_classes %} class="{{ page.header.body_classes|e('html_attr') }}"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-layout">
+            <a class="brand" href="{{ home_url|e('html_attr') }}">{{ brand_name|e }}{% if theme.brand_subtitle %}<small>{{ theme.brand_subtitle|e }}</small>{% endif %}</a>
+            <button class="menu-toggle" aria-controls="site-menu" aria-expanded="false" type="button" hidden>Menu</button>
+            <nav id="site-menu" class="site-menu" aria-label="Main navigation">
+                <ul>
+                    {% for item in pages.children.visible %}
+                        {% set children = item.children.visible %}
+                        <li>
+                            {% if children|length and not item.home %}
+                                <details class="menu-group">
+                                    <summary{{ item.active or item.activeChild ? ' class="is-current"' }}>{{ item.menu|e }}</summary>
+                                    <ul>
+                                        <li><a href="{{ item.url|e('html_attr') }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.menu|e }}</a></li>
+                                        {% for child in children %}
+                                            <li><a href="{{ child.url|e('html_attr') }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.menu|e }}</a></li>
+                                        {% endfor %}
+                                    </ul>
+                                </details>
+                            {% else %}
+                                <a href="{{ item.url|e('html_attr') }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.menu|e }}</a>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                {{ ui.link(theme.header_cta_text, theme.header_cta_url, 'button button--compact', true) }}
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+        <div class="container footer-layout">
+            <a class="brand" href="{{ home_url|e('html_attr') }}">{{ brand_name|e }}{% if theme.brand_subtitle %}<small>{{ theme.brand_subtitle|e }}</small>{% endif %}</a>
+            {% for group in theme.footer_groups|default([]) %}
+                <div class="footer-links">
+                    {% for link in group.links|default([]) %}
+                        {% set url = link.url|default('')|trim %}
+                        {% if page.home and url starts with '/#' %}
+                            {% set url = url|slice(1) %}
+                        {% elseif url starts with '/' and not (url starts with '//') %}
+                            {% set url = home_url|trim('/', 'right') ~ url %}
+                        {% endif %}
+                        {{ ui.link(link.label, url, 'footer-link') }}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {% if theme.social_links %}
+                <div class="footer-links footer-social">
+                    {% for link in theme.social_links %}{{ ui.link(link.label, link.url, 'footer-link') }}{% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </footer>
+    {{ assets.js('bottom')|raw }}
+</body>
+</html>

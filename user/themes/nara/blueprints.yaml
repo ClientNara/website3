@@ -1,0 +1,51 @@
+name: Nara
+slug: nara
+type: theme
+version: 1.1.0
+description: Editorial website theme for Nara Nutrition.
+icon: leaf
+dependencies:
+  - {name: grav, version: '>=1.7.0'}
+form:
+  validation: loose
+  fields:
+    brand_name:
+      type: text
+      label: Brand name
+      help: Uses the Grav site title when empty.
+    brand_subtitle:
+      type: text
+      label: Brand subtitle
+    header_cta_text:
+      type: text
+      label: Header button label
+    header_cta_url:
+      type: text
+      label: Header button URL
+    footer_groups:
+      type: list
+      label: Footer link groups
+      style: vertical
+      fields:
+        .links:
+          type: list
+          label: Links
+          style: vertical
+          fields:
+            .label:
+              type: text
+              label: Link label
+            .url:
+              type: text
+              label: Link URL
+    social_links:
+      type: list
+      label: Social links
+      style: vertical
+      fields:
+        .label:
+          type: text
+          label: Network name
+        .url:
+          type: text
+          label: Profile URL

@@ -1,0 +1,21 @@
+{% set h = page.header %}
+{% embed 'partials/section.html.twig' with {section_class:'professional', anchor:'professional'} %}
+    {% block section_content %}
+        {% import "partials/ui.html.twig" as ui %}
+        <div class="container">
+            {{ ui.heading(page.title, h.eyebrow, h.intro) }}
+            <div class="professional-grid">
+                {% for card in h.items|default([]) %}
+                    <article class="professional-card">
+                        {{ ui.picture(page, card.image, 'professional-image') }}
+                        <div class="card-copy">
+                            <h3>{{ card.title|e }}</h3>
+                            {% if card.text %}<p>{{ card.text|e }}</p>{% endif %}
+                            {{ ui.link('Explore ' ~ card.title, card.url, 'text-link card-link', true, true) }}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    {% endblock %}
+{% endembed %}

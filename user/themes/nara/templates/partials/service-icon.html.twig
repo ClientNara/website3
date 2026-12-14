@@ -1,0 +1,20 @@
+{% if icon in ['leaf', 'graduation', 'heart', 'medal', 'runner', 'pot'] %}
+    <svg class="service-icon service-icon--{{ icon|e('html_attr') }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        {% if icon == 'leaf' %}
+            <path d="M12 21v-6M12 16C12 9 9 6 3 5c0 7 3 10 9 11Zm0 0c0-6 3-9 9-10 0 6-3 9-9 10ZM7 10l5 6m5-5-5 5"/>
+        {% elseif icon == 'graduation' %}
+            <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/>
+        {% elseif icon == 'heart' %}
+            <path d="M20.8 5.7a5 5 0 0 0-7.1 0L12 7.4l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.2a5 5 0 0 0 0-7.1Z"/>
+        {% elseif icon == 'medal' %}
+            <path d="m9 13-5-9h5l3 6m3 3 5-9h-5l-4 8"/>
+            <circle cx="12" cy="16.5" r="4.5"/>
+            <path d="m11 16 1-1v3"/>
+        {% elseif icon == 'runner' %}
+            <circle cx="16.5" cy="4" r="2"/>
+            <path d="m5 10 4-3 5 2 3 4 4 1m-7-5-3.5 5H15l3 6m-7.5-6L7 19l-4 1"/>
+        {% elseif icon == 'pot' %}
+            <path d="M5 10h14l-1 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-8Zm-3 2h3m14 0h3M4 10h16M7 10a5 5 0 0 1 10 0m-7-5V4h4v1"/>
+        {% endif %}
+    </svg>
+{% endif %}
